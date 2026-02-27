@@ -1,0 +1,236 @@
+/* ═══════════════════════════════════════════════════════════
+   Tool Pages — Shared Styles
+   ═══════════════════════════════════════════════════════════ */
+
+.tool-page {
+    position: relative;
+    min-height: calc(100vh - var(--nav-height));
+    padding: var(--space-3xl) 0;
+}
+
+.tool-page__inner {
+    max-width: 720px;
+}
+
+/* Workspace */
+.tool-page__workspace {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+    animation: fadeInUp 0.5s ease-out;
+    animation-delay: 0.15s;
+    animation-fill-mode: backwards;
+}
+
+/* Options (e.g., page ranges) */
+.tool-page__options {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-color);
+}
+
+.tool-page__info-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary-300);
+    background: rgba(45, 127, 255, 0.08);
+    border: 1px solid rgba(45, 127, 255, 0.15);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-lg);
+}
+
+.tool-page__input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.tool-page__label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.tool-page__label-optional {
+    font-weight: 400;
+    color: var(--text-tertiary);
+    font-size: 0.8rem;
+}
+
+.tool-page__input {
+    padding: 12px 16px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color-hover);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.tool-page__input:focus {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(45, 127, 255, 0.15);
+}
+
+.tool-page__input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.tool-page__input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tool-page__input-hint {
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+}
+
+/* Order Hint */
+.tool-page__order-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    background: rgba(45, 127, 255, 0.05);
+    border: 1px solid rgba(45, 127, 255, 0.1);
+    border-radius: var(--radius-md);
+    line-height: 1.5;
+}
+
+/* Error */
+.tool-page__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--radius-md);
+    color: #fca5a5;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* Actions */
+.tool-page__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+/* Button */
+.tool-page__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: 14px 36px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    min-width: 200px;
+}
+
+.tool-page__btn--primary {
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tool-page__btn--merge {
+    background: var(--gradient-merge);
+}
+
+.tool-page__btn--merge:hover:not(:disabled) {
+    box-shadow: 0 8px 30px rgba(45, 127, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.tool-page__btn--split {
+    background: var(--gradient-split);
+}
+
+.tool-page__btn--split:hover:not(:disabled) {
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+    transform: translateY(-2px);
+}
+
+.tool-page__btn--convert {
+    background: var(--gradient-convert);
+}
+
+.tool-page__btn--convert:hover:not(:disabled) {
+    box-shadow: 0 8px 30px rgba(255, 85, 51, 0.4);
+    transform: translateY(-2px);
+}
+
+.tool-page__btn--primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.tool-page__btn--secondary {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color-hover);
+}
+
+.tool-page__btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary-500);
+}
+
+.tool-page__btn--disabled,
+.tool-page__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Spinner */
+.tool-page__spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tool-page {
+        padding: var(--space-xl) 0;
+    }
+
+    .tool-page__workspace {
+        padding: var(--space-lg);
+    }
+
+    .tool-page__actions {
+        flex-direction: column;
+    }
+
+    .tool-page__btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════════════════════
+   ProgressBar
+   ═══════════════════════════════════════════════════════════ */
+
+.progress {
+    width: 100%;
+    margin-top: var(--space-lg);
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.progress__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-sm);
+}
+
+.progress__status {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.progress__percent {
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    color: var(--text-primary);
+}
+
+.progress__track {
+    height: 6px;
+    background: var(--bg-glass-hover);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress__fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+/* States */
+.progress--uploading .progress__fill {
+    background: var(--gradient-primary);
+}
+
+.progress--processing .progress__fill {
+    background: linear-gradient(90deg, var(--primary-500), var(--primary-300), var(--primary-500));
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.progress__fill--indeterminate {
+    width: 100% !important;
+}
+
+.progress--done .progress__fill {
+    background: var(--success);
+}
+
+.progress--error .progress__fill {
+    background: var(--error);
+}
+
+.progress--done .progress__status {
+    color: var(--success);
+}
+
+.progress--error .progress__status {
+    color: var(--error);
+}
